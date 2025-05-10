@@ -1,0 +1,18 @@
+{
+  "name": "apptrace-unix",
+  "version": "1.1.8",
+  "description": "AppTrace SDK for uni-app x",
+  "main": "apptrace-unix/index.uts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/apptrace-uniapp.git"
+  },
+  "keywords": [
+    "uni-app",
+    "uts",
+    "apptrace"
+  ],
+  "author": "Apptrace <dev@apptrace.cn>",
+  "license": "MIT",
+  "homepage": "https://www.apptrace.cn/"
+}

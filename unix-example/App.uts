@@ -1,0 +1,77 @@
+import Apptrace from '../apptrace-unix/index.uts';
+
+/**
+ * AppTrace 示例应用
+ */
+let firstBackTime = 0
+
+export default {
+  onLaunch: function() {
+    console.log('App Launch');
+    
+    // 初始化 AppTrace SDK
+    Apptrace.init(true);
+    console.log('AppTrace SDK 已初始化');
+    
+    // 注册唤醒回调
+    Apptrace.registerWakeUp((result) => {
+      console.log('唤醒参数:', JSON.stringify(result));
+    });
+  },
+  
+  onShow: function() {
+    console.log('App Show');
+  },
+  
+  onHide: function() {
+    console.log('App Hide');
+    
+    // 应用进入后台时，可以选择取消注册唤醒回调
+    // Apptrace.unRegisterWakeUp();
+  },
+  
+  // #ifdef APP-ANDROID
+  onLastPageBackPress: function () {
+  	console.log('App LastPageBackPress')
+	
+  	if (firstBackTime == 0) {
+  		uni.showToast({
+  			title: '再按一次退出应用',
+  			position: 'bottom',
+  		})
+  		firstBackTime = Date.now()
+  		setTimeout(() => {
+  			firstBackTime = 0
+  		}, 2000)
+  	} else if (Date.now() - firstBackTime < 2000) {
+  		firstBackTime = Date.now()
+  		uni.exit()
+  	}
+  },
+  // #endif
+  
+  onExit: function () {
+  	console.log('App Exit')
+  },
+  
+  // Android平台处理从外部链接唤醒应用
+  onNewIntent: function(intent: any) {
+    console.log('收到新的Intent');
+    // 调用AppTrace处理新的Intent
+    Apptrace.handleNewIntent(intent);
+  },
+  
+  // iOS平台处理Universal Link唤醒
+  onHandleOpenURL: function(url: string) {
+    console.log('通过URL打开应用:', url);
+  },
+  
+  // iOS平台处理Universal Link
+  onContinue: function(userActivity: any) {
+    console.log('收到Universal Link活动');
+    // 调用AppTrace处理Universal Link
+    const handled = Apptrace.handleUniversalLink(userActivity);
+    console.log('Universal Link处理结果:', handled);
+    return handled;
+  }
+}

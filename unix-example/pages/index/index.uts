@@ -1,0 +1,50 @@
+import Apptrace from '../../apptrace-unix/index.uts';
+
+/**
+ * AppTrace 示例页面
+ */
+export default {
+  data() {
+    return {
+      title: 'AppTrace 示例',
+      installData: '尚未获取',
+      wakeUpData: '尚未获取'
+    }
+  },
+  onLoad() {
+    
+  },
+  methods: {
+    // 获取安装参数
+    getInstallData() {
+	  console.log("调用-获取到安装参数")
+		
+      Apptrace.getInstall((result) => {
+        if (result) {
+          this.installData = JSON.stringify(result);
+        } else {
+          this.installData = '未获取到安装参数';
+        }
+      });
+    },
+    
+    // 注册唤醒回调
+    registerWakeUp() {
+      Apptrace.registerWakeUp((result) => {
+        if (result) {
+          this.wakeUpData = JSON.stringify(result);
+        } else {
+          this.wakeUpData = '未获取到唤醒参数';
+        }
+      });
+    },
+    
+    // 取消注册唤醒回调
+    unRegisterWakeUp() {
+	console.log("调用-取消注册唤醒")
+		
+      Apptrace.unRegisterWakeUp();
+      this.wakeUpData = '已取消注册唤醒回调';
+    }
+  }
+}

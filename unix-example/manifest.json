@@ -1,0 +1,61 @@
+{
+	"name": "AppTrace示例",
+	"appid": "__UNI__2A19CC1",
+	"description": "AppTrace SDK 示例应用",
+	"versionName": "1.0.1",
+	"versionCode": "100",
+	"uni-app-x": {},
+	/* 快应用特有相关 */
+	"quickapp": {},
+	/* 小程序特有相关 */
+	"mp-weixin": {
+		"appid": "",
+		"setting": {
+			"urlCheck": false
+		},
+		"usingComponents": true
+	},
+	"mp-alipay": {
+		"usingComponents": true
+	},
+	"mp-baidu": {
+		"usingComponents": true
+	},
+	"mp-toutiao": {
+		"usingComponents": true
+	},
+	"uniStatistics": {
+		"enable": false
+	},
+	"vueVersion": "3",
+	"app": {
+		"distribute": {
+			"icons": {
+				"android": {
+					"hdpi": "",
+					"xhdpi": "",
+					"xxhdpi": "",
+					"xxxhdpi": ""
+				}
+			}
+		},
+		"plugins": {
+			"Apptrace": {
+				"version": "1.1.8",
+				"provider": "apptrace-unix"
+			}
+		}
+	},
+	"web": {
+		"router": {
+			"mode": ""
+		}
+	},
+	"app-plus": {
+		"modules": {},
+		"distribute": {
+			"android": {},
+			"ios": {}
+		}
+	}
+}
