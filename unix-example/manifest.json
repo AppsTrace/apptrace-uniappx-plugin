@@ -36,12 +36,6 @@
 					"xxxhdpi": ""
 				}
 			}
-		},
-		"plugins": {
-			"Apptrace": {
-				"version": "1.1.8",
-				"provider": "apptrace-unix"
-			}
 		}
 	},
 	"web": {

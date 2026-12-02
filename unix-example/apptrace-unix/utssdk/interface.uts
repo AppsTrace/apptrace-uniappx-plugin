@@ -1,6 +1,0 @@
-/**
- * AppTrace回调接口
- */
-export interface UTSCallback {
-  (result: any): void;
-}

@@ -5,28 +5,43 @@
 			<text class="title">{{title}}</text>
 		</view>
 	</view>
-	
+
 	<view class="content">
 	  <view class="section">
 	    <text class="section-title">安装参数</text>
 	    <text class="section-content">{{ installData }}</text>
 	    <button type="primary" @click="getInstallData">获取安装参数</button>
 	  </view>
-	  
-	  <view class="section">
-	    <text class="section-title">唤醒参数</text>
-	    <text class="section-content">{{ wakeUpData }}</text>
-	    <view class="button-group">
-	      <button type="primary" @click="registerWakeUp">注册唤醒回调</button>
-	      <button type="default" @click="unRegisterWakeUp">取消注册</button>
-	    </view>
-	  </view>
 	</view>
 </template>
 
-<script>
-import indexUts from './index.uts'
-export default indexUts
+<script lang="uts">
+import { AppTraceInfo, ApptraceModule } from '@/uni_modules/unix-apptrace';
+
+export default {
+	data() {
+		return {
+			title: 'AppTrace 示例',
+			installData: '尚未获取',
+			wakeUpData: '尚未获取'
+		}
+	},
+	onLoad() {
+
+	},
+	methods: {
+		// 获取安装参数
+		getInstallData() {
+			console.log("调用-获取到安装参数");
+
+			ApptraceModule.getInstall((appInfo : AppTraceInfo) => {
+				console.log("调用-获取到安装参数-回调回来了");
+
+				this.installData = JSON.stringify(appInfo);
+			});
+		}
+	},
+}
 </script>
 
 <style>
@@ -41,7 +56,7 @@ export default indexUts
 		color: #8f8f94;
     text-align: center;
 	}
-	
+
 	.content {
 	  display: flex;
 	  flex-direction: column;
@@ -49,7 +64,7 @@ export default indexUts
 	  justify-content: center;
 	  padding: 20px;
 	}
-	
+
 	.section {
 	  width: 100%;
 	  margin-bottom: 20px;
@@ -57,20 +72,19 @@ export default indexUts
 	  border: 1px solid #eee;
 	  border-radius: 5px;
 	}
-	
+
 	.section-title {
 	  font-size: 16px;
 	  font-weight: bold;
 	  margin-bottom: 10px;
 	}
-	
+
 	.section-content {
 	  font-size: 14px;
 	  color: #666;
 	  margin-bottom: 10px;
-	  word-break: break-all;
 	}
-	
+
 	.button-group {
 	  display: flex;
 	  flex-direction: row;

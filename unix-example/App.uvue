@@ -1,38 +1,58 @@
 <script lang="uts">
-	import Apptrace from './apptrace-unix/index.uts'
-	
-	let firstBackTime = 0
+	import { AppTraceInfo, ApptraceModule } from '@/uni_modules/unix-apptrace';
+
+	let firstBackTime : number = 0;
 	let hasInitialized = false
-	
+
 	export default {
-		onLaunch: function() {
-		  console.log('App Launch');
-		  
-		  // 初始化必须放在onLaunch中
-		  if (!hasInitialized) {
-			  Apptrace.init(true);
-			  console.log('AppTrace SDK 已初始化');
-			  
-			  Apptrace.registerWakeUp((result) => {
-			    console.log('唤醒参数:', JSON.stringify(result));
-			  });
-			  
-			  hasInitialized = true;
-		  }
+		onLaunch: function () {
+			console.log('App Launch');
+
+			if (!hasInitialized) {
+				ApptraceModule.startInitSDk(true);
+				console.log('AppTrace SDK 已初始化');
+
+				ApptraceModule.registerWakeUp((result : AppTraceInfo) => {
+					let wakeUpData = JSON.stringify(result);
+					console.log('唤醒参数:', wakeUpData);
+
+					uni.showModal({ title: "唤醒参数", content: result.paramsData, showCancel: false });
+				});
+
+				hasInitialized = true;
+			}
 		},
-		
-		onShow: function() {
-		  console.log('App Show');
-		  // 此处仅保留非初始化逻辑
+
+		onShow(options : OnShowOptions) : void {
+			// #ifdef APP-IOS
+			if (null != options.appLink) {
+				ApptraceModule.handleUniversalLinkOrScheme(options.appLink!);
+
+				// uni.showToast({
+				// 	title: "拉起回调到iOS：" + options.appLink
+				// })
+			}
+			// #endif
+
+			// #ifdef APP-ANDROID
+			if (null != options.appScheme) {
+				ApptraceModule.handleUniversalLinkOrScheme(options.appScheme!);
+
+				// uni.showToast({
+				// 	title: "拉起回调到ADR：" + options.appScheme
+				// })
+			}
+			// #endif
 		},
-		
-		onHide: function() {
-		  console.log('App Hide');
-		  
-		  // 应用进入后台时，可以选择取消注册唤醒回调
-		  // Apptrace.unRegisterWakeUp();
+
+		// onShow: function() {
+		//   console.log('App Show');
+		// },
+
+		onHide: function () {
+			console.log('App Hide');
 		},
-		
+
 		// #ifdef APP-ANDROID
 		onLastPageBackPress: function () {
 			console.log('App LastPageBackPress')
@@ -51,30 +71,9 @@
 			}
 		},
 		// #endif
-		
+
 		onExit: function () {
 			console.log('App Exit')
-		},
-		
-		// Android平台处理从外部链接唤醒应用
-		onNewIntent: function(intent: any) {
-		  console.log('收到新的Intent');
-		  // 调用AppTrace处理新的Intent
-		  Apptrace.handleNewIntent(intent);
-		},
-		
-		// iOS平台处理Universal Link唤醒
-		onHandleOpenURL: function(url: string) {
-		  console.log('通过URL打开应用:', url);
-		},
-		
-		// iOS平台处理Universal Link
-		onContinue: function(userActivity: any) {
-		  console.log('收到Universal Link活动');
-		  // 调用AppTrace处理Universal Link
-		  const handled = Apptrace.handleUniversalLink(userActivity);
-		  console.log('Universal Link处理结果:', handled);
-		  return handled;
 		}
 	}
 </script>
