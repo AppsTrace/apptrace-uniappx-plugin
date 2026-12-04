@@ -1,6 +1,8 @@
 # Apptrace uni-app x Demo
 
-[AppTrace](https://www.apptrace.cn) 的 uni-app x 官方示例，用于测试 Android 和 iOS 的**安装参数回调**和**链接唤醒回调**。
+Apptrace 是一个移动应用推广追踪平台，支持免填写邀请码、安装渠道归因和推广效果统计，也可通过推广链接唤醒 App 并传递业务参数。[访问 Apptrace 官网](https://www.apptrace.cn/)
+
+本仓库是 Apptrace 的 uni-app x 官方示例，用于测试 Android 和 iOS 的**安装参数回调**和**链接唤醒回调**。
 
 ## 开始前
 
